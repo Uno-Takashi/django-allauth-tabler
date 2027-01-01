@@ -9,14 +9,14 @@
 
 ## Phase 2: A project to look at
 
-- [ ] T003 Example with every page in example/states.py
+- [x] T003 Example with every page in example/states.py
 - [ ] T004 Pictures in scripts/screenshot.py
 
 ## Phase 3: User Story 1 - Installing the theme (P1)
 
 - [x] T005 [US1] Layouts and elements in templates/
 - [x] T006 [US1] Check of the order in checks.py
-- [ ] T007 [US1] Every page against allauth's own look in tests/integration/
+- [x] T007 [US1] Every page against allauth's own look in tests/integration/
 
 ## Phase 4: User Story 2 - Signing in anywhere (P1)
 
@@ -31,4 +31,4 @@
 
 - [ ] T011 README, docs/ and pictures
 - [ ] T012 Package check, preview and release workflow
-- [ ] T013 Older releases of allauth in noxfile.py and CI
+- [x] T013 Older releases of allauth in noxfile.py and CI
