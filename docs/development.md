@@ -13,6 +13,7 @@ uv run python example/manage.py runserver   # http://localhost:8000
 ```bash
 uv run pytest --ignore=tests/e2e                 # without a browser
 uv run playwright install chromium
+npm --prefix frontend ci                         # for the comparison with Tabler
 uv run pytest tests/e2e                          # E2E_BROWSER=firefox or webkit for the others
 uv run nox                                       # all versions of Python and Django, and the built package
 uv run nox -s releases                           # older releases of allauth
@@ -22,7 +23,10 @@ uv run nox -s releases                           # older releases of allauth
 |---|---|
 | `tests/unit` | Options, checks and template tags |
 | `tests/integration` | Every page against allauth's own look, and what has to change when allauth changes |
-| `tests/e2e` | Every page in light and dark, on a computer and a phone, with [axe](https://github.com/dequelabs/axe-core); signing up and in with codes, an authenticator app and a passkey |
+| `tests/e2e/test_states.py` | Every page in light and dark, on a computer and a phone: [axe](https://github.com/dequelabs/axe-core) finds nothing, every text can be seen, and no window is too narrow |
+| `tests/e2e/test_looks.py` | The focus, links and buttons under the mouse, the options for the look |
+| `tests/e2e/test_fidelity.py` | Each part against the stylesheet of Tabler (`frontend/samples.json`) |
+| `tests/e2e/test_use.py` | Signing up and in with codes, an authenticator app and a passkey |
 
 `example/states.py` has the pages: one function for each state, such as `login-error`. Tests, pictures and the preview
 all use it.

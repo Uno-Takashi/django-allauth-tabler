@@ -66,7 +66,9 @@ A developer sets the name, a logo, one colour scheme or own colours.
 
 - **SC-001**: Installing needs one line in the settings.
 - **SC-002**: Every page has the same controls, texts and scripts as without the theme.
-- **SC-003**: axe finds nothing on any page, light or dark, wide or narrow.
+- **SC-003**: axe finds nothing on any page, light or dark, wide or narrow. Every text can be seen, in windows from 320
+  pixels, and has a contrast of 4.5, hints in empty fields included.
+- **SC-006**: Buttons, fields and tables have the computed styles of Tabler.
 - **SC-004**: The wheel works in an empty project with hashed static files, without Node.js.
 - **SC-005**: The tests pass on every supported Python and Django, and on allauth from 65.8.1 to the newest release.
 

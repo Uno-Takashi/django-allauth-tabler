@@ -127,8 +127,9 @@ def confirm_email_expired(client: Client) -> Page:
 def password_reset_key(client: Client) -> Page:
     user = User.objects.get(username="ada")
     key = default_token_generator.make_token(user)
+    url = reverse("account_reset_password_from_key", args=[user_pk_to_url_str(user), key])
     with override_settings(ACCOUNT_PASSWORD_RESET_BY_CODE_ENABLED=False):
-        return show(client, "account_reset_password_from_key", None, user_pk_to_url_str(user), key)
+        return show(client, url)
 
 
 @state("password-reset-key-wrong")
