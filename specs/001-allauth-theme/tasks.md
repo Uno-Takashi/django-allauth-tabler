@@ -29,6 +29,6 @@
 
 ## Phase 6: Release
 
-- [ ] T011 README, docs/ and pictures
+- [x] T011 README, docs/ and pictures
 - [ ] T012 Package check, preview and release workflow
 - [x] T013 Older releases of allauth in noxfile.py and CI
