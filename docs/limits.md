@@ -15,6 +15,7 @@ Some colours differ from Tabler, because text needs a contrast of 4.5 to be read
 
 - Quiet and red words are a little darker, and lighter in dark mode.
 - The line around an empty checkbox is a little darker.
+- The gloss of filled buttons ends above their text.
 
 Tested are the engines of Chrome, Firefox and Safari in their current versions on Linux. The stylesheets use
 `light-dark()`, `color-mix()` and `:has()`, which browsers have since May 2024.
