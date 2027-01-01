@@ -1,0 +1,6 @@
+{% load allauth %}
+{% comment %} djlint:off {% endcomment %}
+<span {% if 'warning' in attrs.tags %}class="badge bg-yellow-lt"{% elif 'secondary' in attrs.tags %}class="badge bg-secondary-lt"{% elif 'success' in attrs.tags %}class="badge bg-green-lt"{% else %}class="badge bg-blue-lt"{% endif %}{% if attrs.title %} title="{{ attrs.title }}"{% endif %}>
+{% slot %}
+{% endslot %}
+</span>

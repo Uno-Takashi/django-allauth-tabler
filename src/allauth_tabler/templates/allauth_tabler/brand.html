@@ -1,0 +1,6 @@
+{% load allauth_tabler %}{% theme as theme %}
+{% if theme.logo or theme.site_name %}
+    <a class="aa-brand" href="{{ theme.home_url }}">
+        {% if theme.logo %}<img src="{{ theme.logo }}" alt="{{ theme.site_name }}">{% else %}{{ theme.site_name }}{% endif %}
+    </a>
+{% endif %}

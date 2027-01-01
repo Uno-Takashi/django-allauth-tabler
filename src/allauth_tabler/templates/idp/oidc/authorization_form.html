@@ -1,0 +1,5 @@
+{% extends "idp/oidc/authorization_form.html" %}
+{% load allauth_tabler %}
+{% block content %}
+    {% with form=form|as_element %}{{ block.super }}{% endwith %}
+{% endblock content %}

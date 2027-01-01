@@ -1,0 +1,12 @@
+{% load account allauth_tabler %}
+<header class="aa-header">
+    {% include "allauth_tabler/brand.html" %}
+    {% if user.is_authenticated %}
+        {% user_display user as name %}
+        <span class="aa-user">{{ name }}</span>
+        {% menu "logout" as entries %}
+    {% else %}
+        {% menu "entrance" as entries %}
+    {% endif %}
+    {% for entry in entries %}<a href="{{ entry.url }}" class="btn btn-ghost-secondary btn-sm">{{ entry.label }}</a>{% endfor %}
+</header>

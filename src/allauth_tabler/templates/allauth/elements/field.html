@@ -1,0 +1,35 @@
+{% load allauth %}
+{% if attrs.type == "checkbox" or attrs.type == "radio" %}
+    <div class="form-check aa-choice">
+        <input class="form-check-input{% if attrs.errors %} is-invalid{% endif %}" type="{{ attrs.type }}"
+               {% include "allauth_tabler/attributes.html" %}
+               {% if attrs.checked %}checked{% endif %}
+               {% if attrs.value is not None %}value="{{ attrs.value }}"{% endif %}>
+        <label class="form-check-label"{% if attrs.id %} for="{{ attrs.id }}"{% endif %}>
+            {% slot label %}
+            {% endslot %}
+        </label>
+    </div>
+{% else %}
+    <div class="aa-field">
+        <label class="form-label"{% if attrs.id %} for="{{ attrs.id }}"{% endif %}>
+            {% slot label %}
+            {% endslot %}
+        </label>
+        {% if attrs.type == "textarea" %}
+            <textarea class="form-control{% if attrs.errors %} is-invalid{% endif %}" {% include "allauth_tabler/attributes.html" %} {% if attrs.rows %}rows="{{ attrs.rows }}"{% endif %}>{% slot value %}{% endslot %}</textarea>
+        {% else %}
+            <input class="form-control{% if attrs.errors %} is-invalid{% endif %}" type="{{ attrs.type }}"
+                   {% include "allauth_tabler/attributes.html" %}
+                   {% if attrs.autocomplete %}autocomplete="{{ attrs.autocomplete }}"{% endif %}
+                   {% if attrs.value is not None %}value="{{ attrs.value }}"{% endif %}>
+        {% endif %}
+        {% if slots.help_text %}
+            <div class="aa-help">
+                {% slot help_text %}
+                {% endslot %}
+            </div>
+        {% endif %}
+        {% if attrs.errors %}<div class="aa-error" role="alert">{{ attrs.errors }}</div>{% endif %}
+    </div>
+{% endif %}

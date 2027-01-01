@@ -5,7 +5,7 @@
 ## Phase 1: Setup
 
 - [x] T001 Package metadata, Dev Container and CI
-- [ ] T002 Build of the stylesheets, logos and licence notices in frontend/
+- [x] T002 Build of the stylesheets, logos and licence notices in frontend/
 
 ## Phase 2: A project to look at
 
@@ -14,8 +14,8 @@
 
 ## Phase 3: User Story 1 - Installing the theme (P1)
 
-- [ ] T005 [US1] Layouts and elements in templates/
-- [ ] T006 [US1] Check of the order in checks.py
+- [x] T005 [US1] Layouts and elements in templates/
+- [x] T006 [US1] Check of the order in checks.py
 - [ ] T007 [US1] Every page against allauth's own look in tests/integration/
 
 ## Phase 4: User Story 2 - Signing in anywhere (P1)
@@ -25,7 +25,7 @@
 
 ## Phase 5: User Story 3 - The look of the project (P2)
 
-- [ ] T010 [US3] Options and their checks in conf.py and kit.py
+- [x] T010 [US3] Options and their checks in conf.py and kit.py
 
 ## Phase 6: Release
 

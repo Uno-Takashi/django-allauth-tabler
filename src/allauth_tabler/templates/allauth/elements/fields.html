@@ -1,0 +1,35 @@
+{% load allauth_tabler %}
+{% with form=attrs.form %}
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+    {% for field in form.hidden_fields %}{{ field.errors }}{{ field }}{% endfor %}
+    {% for field in form.visible_fields %}
+        {% with kind=field|kind %}
+            {% if kind == "choices" %}
+                <fieldset class="aa-choices"{% if field.help_text %} aria-describedby="{{ field.auto_id }}_helptext"{% endif %}>
+                    <legend class="form-label">{{ field.label }}</legend>
+                    {% for choice in field %}
+                        <div class="form-check aa-choice">
+                            {% include "allauth_tabler/choice.html" with class="form-check-input" %}
+                            <label class="form-check-label" for="{{ choice.id_for_label }}">{{ choice.choice_label }}</label>
+                        </div>
+                    {% endfor %}
+                    {% include "allauth_tabler/notes.html" %}
+                </fieldset>
+            {% elif kind == "checkbox" %}
+                <div class="form-check aa-choice">
+                    {{ field|styled }}
+                    <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                </div>
+                {% include "allauth_tabler/notes.html" %}
+            {% else %}
+                <div class="aa-field">
+                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field|styled }}
+                    {% include "allauth_tabler/notes.html" %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    {% endfor %}
+{% endwith %}

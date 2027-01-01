@@ -1,0 +1,44 @@
+/* The names of the frame (layout.css) for the colours of Tabler, and what its components do not cover. */
+:root {
+    --aa-page: var(--tblr-body-bg);
+    --aa-text: var(--tblr-body-color);
+    --aa-muted: color-mix(in srgb, var(--tblr-secondary-color) 80%, var(--tblr-body-color));
+    --aa-accent: var(--tblr-primary);
+    --aa-link: var(--tblr-link-color);
+    --aa-danger: light-dark(
+        color-mix(in srgb, var(--tblr-danger) 85%, #000),
+        color-mix(in srgb, var(--tblr-danger) 65%, #fff)
+    );
+}
+.aa-entrance .card.aa-content {
+    padding: 2rem;
+}
+.card .aa-actions {
+    justify-content: flex-start;
+}
+.aa-content hr {
+    width: 100%;
+}
+.alert {
+    margin: 0;
+}
+.form-label {
+    margin-block-end: 0.5rem;
+}
+.form-check-input:not(:checked, .is-invalid) {
+    border-color: color-mix(in srgb, var(--tblr-secondary-color) 60%, transparent);
+}
+.aa-nav {
+    margin: 0;
+}
+.aa-field > :is(.aa-help, .aa-error) {
+    margin-block-start: 0.25rem;
+}
+@media (max-width: 55.99rem) {
+    .aa-nav {
+        flex-flow: row wrap;
+    }
+    .aa-nav .list-group-item {
+        width: auto;
+    }
+}

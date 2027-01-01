@@ -1,0 +1,7 @@
+{% if messages %}
+    <div class="aa-messages">
+        {% for message in messages %}
+            <div {% if message.level_tag == "error" %}class="alert alert-danger" role="alert"{% elif message.level_tag == "warning" %}class="alert alert-warning" role="status"{% elif message.level_tag == "success" %}class="alert alert-success" role="status"{% else %}class="alert alert-info" role="status"{% endif %}>{{ message }}</div>
+        {% endfor %}
+    </div>
+{% endif %}

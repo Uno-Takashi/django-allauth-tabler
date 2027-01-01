@@ -1,0 +1,353 @@
+/* The frame around the pages of allauth. The colours have their names in theme.css. */
+*,
+::before,
+::after {
+    box-sizing: border-box;
+}
+html {
+    color-scheme: light dark;
+}
+html[data-scheme="light"] {
+    color-scheme: light;
+}
+html[data-scheme="dark"] {
+    color-scheme: dark;
+}
+body {
+    display: flow-root;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    background: var(--aa-page);
+    color: var(--aa-text);
+    overflow-wrap: break-word;
+}
+a:focus-visible,
+summary:focus-visible,
+.aa-table:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--aa-accent);
+    outline-offset: 2px;
+}
+
+/* The name of the site */
+.aa-brand {
+    display: inline-flex;
+    align-items: center;
+    color: inherit;
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.aa-brand img {
+    display: block;
+    max-width: 100%;
+    max-height: 2.5rem;
+}
+
+/* Pages for visitors: one card in the middle */
+.aa-entrance .aa-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 28rem;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin-inline: auto;
+    padding: 2rem 1rem;
+}
+.aa-entrance .aa-main > :is(.aa-content, .aa-messages) {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+.aa-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.875rem;
+}
+.aa-foot a {
+    color: var(--aa-muted);
+}
+.aa-foot a:hover {
+    color: var(--aa-text);
+}
+
+/* Pages for the account: a header, a menu and the page */
+.aa-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    max-width: 68rem;
+    margin-inline: auto;
+    padding: 1rem;
+}
+.aa-header .aa-brand {
+    margin-inline-end: auto;
+}
+.aa-user {
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--aa-muted);
+    font-size: 0.875rem;
+    text-overflow: ellipsis;
+}
+.aa-columns {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 68rem;
+    margin-inline: auto;
+    padding: 0.5rem 1rem 3rem;
+}
+.aa-main,
+.aa-columns > * {
+    min-width: 0;
+}
+body:not(.aa-entrance, .aa-manage) .aa-main {
+    max-width: 68rem;
+    margin-inline: auto;
+    padding: 0.5rem 1rem 3rem;
+}
+@media (min-width: 56rem) {
+    .aa-columns {
+        grid-template-columns: 15rem minmax(0, 1fr);
+        gap: 3rem;
+        padding-block-start: 1.5rem;
+    }
+}
+
+/* What stands on a page */
+.aa-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+}
+.aa-content > :is(h1, h2, p, hr, ul, form, details, section, div) {
+    margin: 0;
+}
+.aa-content > :is(.aa-buttons, .aa-form, .aa-providers) {
+    padding: 0;
+}
+/* Forms that only a script or a button elsewhere sends */
+.aa-content form:not(:has(> :not(input[type="hidden"]))) {
+    display: none;
+}
+.aa-content > h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+.aa-content > h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.aa-manage .aa-content > h2 {
+    margin-block-start: 1rem;
+}
+.aa-entrance .aa-content > :is(h1, h2) {
+    text-align: center;
+}
+.aa-entrance .aa-content > h2 {
+    color: var(--aa-muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+.aa-entrance .aa-content > p {
+    color: var(--aa-muted);
+    text-align: center;
+}
+.aa-content > p a,
+.aa-help a {
+    color: var(--aa-link, var(--aa-accent));
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+.aa-content > .aa-button {
+    align-self: flex-start;
+}
+.aa-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.aa-manage .aa-messages {
+    margin-block-end: 1.5rem;
+}
+
+/* Forms */
+.aa-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+.aa-manage .aa-form {
+    max-width: 36rem;
+}
+.aa-manage .aa-form:has(.aa-table) {
+    max-width: none;
+}
+.aa-actions,
+.aa-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.aa-actions > .aa-buttons {
+    flex: 1 1 100%;
+}
+.aa-entrance :is(.aa-actions, .aa-buttons) {
+    flex-direction: column;
+}
+.aa-entrance .aa-button {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+.aa-help {
+    color: var(--aa-muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+.aa-help :is(ul, ol),
+.aa-error ul {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+}
+.aa-error {
+    color: var(--aa-danger);
+    font-size: 0.875rem;
+}
+.aa-content ul.errorlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.aa-content input:disabled {
+    color: var(--aa-muted);
+    opacity: 1;
+    -webkit-text-fill-color: currentcolor;
+}
+.aa-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.aa-choices > legend {
+    margin: 0 0 0.5rem;
+    padding: 0;
+}
+.aa-form :is(select, textarea) {
+    width: 100%;
+    max-width: 100%;
+}
+.aa-content > * > textarea[readonly] {
+    font-family: ui-monospace, monospace;
+}
+.aa-choice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+.aa-choice > input {
+    flex: none;
+    margin: 0;
+}
+.aa-choice > label {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+.aa-qr {
+    display: block;
+    align-self: center;
+    width: 12rem;
+    max-width: 100%;
+    height: auto;
+    padding: 0.5rem;
+    background: #fff;
+    border-radius: 0.5rem;
+}
+
+/* The other accounts to sign in with */
+.aa-providers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.aa-manage .aa-providers {
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+}
+.aa-providers > li {
+    display: flex;
+    min-width: 0;
+    margin: 0;
+}
+.aa-providers .aa-button {
+    flex: 1 1 auto;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+}
+.aa-providers svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Boxes and tables */
+.aa-table {
+    max-width: 100%;
+    overflow-x: auto;
+}
+.aa-table td {
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+.aa-table .aa-end {
+    text-align: end;
+}
+.aa-table .aa-end .aa-button {
+    margin-block: 0.125rem;
+}
+details.aa-details > summary {
+    width: fit-content;
+    color: var(--aa-muted);
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+details.aa-details[open] > summary {
+    margin-block-end: 1rem;
+}
+@media print {
+    .aa-header,
+    .aa-nav,
+    .aa-foot {
+        display: none;
+    }
+}
