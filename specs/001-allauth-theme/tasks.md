@@ -10,7 +10,7 @@
 ## Phase 2: A project to look at
 
 - [x] T003 Example with every page in example/states.py
-- [ ] T004 Pictures in scripts/screenshot.py
+- [x] T004 Pictures in scripts/screenshot.py
 
 ## Phase 3: User Story 1 - Installing the theme (P1)
 
@@ -20,8 +20,8 @@
 
 ## Phase 4: User Story 2 - Signing in anywhere (P1)
 
-- [ ] T008 [US2] Light and dark, phones, contrast and labels in tests/e2e/test_states.py
-- [ ] T009 [US2] Codes, an authenticator app and a passkey in tests/e2e/test_use.py
+- [x] T008 [US2] Light and dark, phones, contrast and labels in tests/e2e/test_states.py
+- [x] T009 [US2] Codes, an authenticator app and a passkey in tests/e2e/test_use.py
 
 ## Phase 5: User Story 3 - The look of the project (P2)
 
