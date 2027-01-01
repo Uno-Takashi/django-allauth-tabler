@@ -1,0 +1,57 @@
+{
+  "stylesheet": "@tabler/core/dist/css/tabler.css",
+  "root": {
+    "light": "data-bs-theme=\"light\"",
+    "dark": "data-bs-theme=\"dark\""
+  },
+  "samples": {
+    "primary button": {
+      "html": "<button class=\"btn btn-primary\" data-sample>POST</button>",
+      "state": "login",
+      "ours": "form button[type=submit]"
+    },
+    "outline button": {
+      "html": "<a class=\"btn\" href=\"#\" data-sample>Search</a>",
+      "state": "login",
+      "ours": "a.aa-button"
+    },
+    "destructive button": {
+      "html": "<button class=\"btn btn-danger\" data-sample>Delete</button>",
+      "state": "key-remove",
+      "ours": "form button[type=submit]"
+    },
+    "input": {
+      "html": "<input class=\"form-control\" type=\"text\" data-sample>",
+      "state": "login",
+      "ours": "input[name=login]"
+    },
+    "invalid input": {
+      "html": "<input class=\"form-control is-invalid\" type=\"text\" data-sample>",
+      "state": "signup-error",
+      "ours": "input[aria-invalid=true]"
+    },
+    "checkbox": {
+      "html": "<input class=\"form-check-input\" type=\"checkbox\" data-sample>",
+      "state": "login",
+      "ours": "input[name=remember]",
+      "different": {
+        "light": [
+          "borderTopColor"
+        ],
+        "dark": [
+          "borderTopColor"
+        ]
+      }
+    },
+    "label": {
+      "html": "<label class=\"form-label\" data-sample>Title</label>",
+      "state": "login",
+      "ours": "label[for=id_login]"
+    },
+    "table": {
+      "html": "<table class=\"table\"><tbody><tr><td data-sample>1</td></tr></tbody></table>",
+      "state": "sessions",
+      "ours": "td"
+    }
+  }
+}

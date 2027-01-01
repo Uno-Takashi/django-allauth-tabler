@@ -32,3 +32,10 @@
 - [x] T011 README, docs/ and pictures
 - [x] T012 Package check, preview and release workflow
 - [x] T013 Older releases of allauth in noxfile.py and CI
+
+## Phase 7: Review of the tests
+
+- [x] T014 [US2] What a visitor can see and read in tests/e2e/reading.py and tests/e2e/reading.js
+- [x] T015 [US2] The parts against the stylesheet of Tabler in tests/e2e/test_fidelity.py and frontend/samples.json
+- [x] T016 [US1] The checks as `manage.py check` runs them in tests/unit/test_options.py
+- [x] T017 The jobs of CI with act in .devcontainer/, .actrc and scripts/act.sh
