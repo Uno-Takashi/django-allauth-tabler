@@ -1,0 +1,30 @@
+{% load i18n allauth_tabler %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}{% theme as theme %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}"{% if LANGUAGE_BIDI %} dir="rtl"{% endif %}{% if theme.scheme %} data-scheme="{{ theme.scheme }}"{% endif %}>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="color-scheme" content="{{ theme.scheme|default:'light dark' }}">
+        <title>
+            {% block head_title %}
+            {% endblock head_title %}
+        </title>
+        {% for url in theme.stylesheets %}<link rel="stylesheet" href="{{ url }}">
+        {% endfor %}
+        {% block extra_head %}
+        {% endblock extra_head %}
+    </head>
+    <body class="{% block body_class %}{% endblock %}">
+        {% block body %}
+            {% include "allauth_tabler/header.html" %}
+            <main class="aa-main">
+                {% include "allauth_tabler/messages.html" %}
+                <div class="aa-content">
+                    {% block content %}
+                    {% endblock content %}
+                </div>
+            </main>
+        {% endblock body %}
+        {% block extra_body %}
+        {% endblock extra_body %}
+    </body>
+</html>

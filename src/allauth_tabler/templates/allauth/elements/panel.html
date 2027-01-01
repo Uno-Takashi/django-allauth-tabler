@@ -1,0 +1,18 @@
+{% load allauth %}
+<section class="card">
+    <header class="card-header">
+        <h2 class="card-title">
+            {% slot title %}
+            {% endslot %}
+        </h2>
+    </header>
+    <div class="card-body aa-content">
+        {% slot body %}
+        {% endslot %}
+    </div>
+    {% if slots.actions %}
+        <footer class="card-footer aa-actions">
+            {% for action in slots.actions %}{{ action }}{% endfor %}
+        </footer>
+    {% endif %}
+</section>

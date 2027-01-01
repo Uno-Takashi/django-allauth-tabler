@@ -1,0 +1,7 @@
+{% load allauth_tabler %}
+{% menu "manage" as entries %}
+<nav class="list-group list-group-transparent aa-nav">
+    {% for entry in entries %}
+        <a class="list-group-item list-group-item-action{% if entry.is_current %} active{% endif %}" href="{{ entry.url }}"{% if entry.is_current %} aria-current="page"{% endif %}>{{ entry.label }}</a>
+    {% endfor %}
+</nav>
