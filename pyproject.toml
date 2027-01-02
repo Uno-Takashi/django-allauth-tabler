@@ -38,7 +38,7 @@ classifiers = [
 
 [project.urls]
 Documentation = "https://github.com/Uno-Takashi/django-allauth-tabler/tree/main/docs"
-Preview = "https://uno-takashi.github.io/django-allauth-tabler/"
+Preview = "https://django-allauth-tabler.u-not.app/"
 Changelog = "https://github.com/Uno-Takashi/django-allauth-tabler/blob/main/CHANGELOG.md"
 Source = "https://github.com/Uno-Takashi/django-allauth-tabler"
 Issues = "https://github.com/Uno-Takashi/django-allauth-tabler/issues"
